@@ -1,0 +1,238 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at top,
+    #090909 0%,
+    #060606 32%,
+    #0d0d0d 100%
+  );
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-content {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in;
+  background: rgba(12, 12, 12, 0.96);
+  border: 1px solid rgba(255, 140, 0, 0.18);
+  border-radius: 32px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  min-height: 620px;
+  z-index: 1;
+}
+
+.home-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(255, 140, 0, 0.12),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 255, 255, 0.06),
+      transparent 18%
+    );
+  pointer-events: none;
+}
+
+.home-content::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.06), transparent 52%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-section {
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.football-icon {
+  width: 92px;
+  height: 92px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 140, 0, 0.2),
+    rgba(255, 255, 255, 0.06)
+  );
+  border: 1px solid rgba(255, 140, 0, 0.25);
+  box-shadow: 0 18px 40px rgba(255, 140, 0, 0.08);
+  margin: 0 auto 22px;
+}
+
+.app-title {
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffb347 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: -0.7px;
+  line-height: 1.05;
+}
+
+.welcome-section {
+  margin-bottom: 36px;
+}
+
+.welcome-text {
+  font-size: 24px;
+  color: #f7f7f7;
+  margin-bottom: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.description {
+  font-size: 15px;
+  color: #c3c3c3;
+  line-height: 1.75;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f7f7f7;
+}
+
+.feature-item:hover {
+  border-color: rgba(255, 140, 0, 0.8);
+  background: rgba(255, 140, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  display: inline-flex;
+  color: #ffb347;
+}
+
+.start-chat-btn {
+  background: linear-gradient(135deg, #ffb347 0%, #ff8c00 100%);
+  color: #080808;
+  border: none;
+  padding: 16px 42px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 18px 30px rgba(255, 140, 0, 0.24);
+}
+
+.start-chat-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 36px rgba(255, 140, 0, 0.28);
+}
+
+.start-chat-btn:active {
+  transform: translateY(0);
+}
+
+.btn-arrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.start-chat-btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.footer-text {
+  margin-top: 28px;
+  color: #b5b5b5;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 32px;
+  }
+
+  .welcome-text {
+    font-size: 20px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .start-chat-btn {
+    padding: 14px 40px;
+    font-size: 15px;
+  }
+}
